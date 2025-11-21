@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mercado Bom Jesus — Qualidade e Atendimento</title>
+<meta name="description" content="Mercado Bom Jesus: qualidade, preço justo e atendimento familiar. Encontre produtos frescos e soluções práticas no coração da cidade." />
+<meta name="theme-color" content="#001023"> <!-- Cor da barra de endereço em mobile -->
+
+<!-- Fontes premium -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@300;400;600&display=swap&font-display=swap" rel="stylesheet">
+
+<style>
+  /* ----------------------
+     Variáveis CSS
+     ---------------------- */
+  :root{
+    --deep:#021028;
+    --mid:#044a9b;
+    --light:#8fe8ff;
+    --accent:#00e5ff;
+    --glass-1: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.09);
+    --card-shadow: 0 18px 50px rgba(3,10,30,0.45);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 18px;
+    --spacing-lg: 22px;
+    --spacing-xl: 36px;
+  }
+
+  /* ----------------------
+     Reset Básico
+     ---------------------- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background: linear-gradient(180deg, #001023 0%, #062b55 45%, #eaf8ff 100%);
+    color:#052235;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+    scroll-behavior:smooth;
+  }
+
+  /* Impede a rolagem do body quando o menu mobile está aberto */
+  body.no-scroll {
+    overflow: hidden;
+  }
+
+  /* ----------------------
+     Elementos Visualmente Escondidos (SR Only)
+     Para acessibilidade (leitores de tela)
+     ---------------------- */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* ----------------------
+     Background Decorativo Animado
+     ---------------------- */
+  .bg-shape {
+    position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  }
+  .bg-shape::before, .bg-shape::after {
+    content:"";
+    position:absolute; border-radius:50%;
+    filter: blur(60px); opacity:0.9;
+  }
+  .bg-shape::before {
+    width:760px; height:760px; left:-200px; top:-120px;
+    background: radial-gradient(circle at 20% 30%, rgba(0,230,255,0.12), transparent 30%);
+    animation: floatA 14s ease-in-out infinite;
+  }
+  .bg-shape::after {
+    width:900px; height:900px; right:-260px; bottom:-180px;
+    background: radial-gradient(circle at 80% 70%, rgba(0,110,255,0.08), transparent 28%);
+    animation: floatB 16s ease-in-out infinite;
+  }
+  @keyframes floatA { 0%{transform:translateY(0)}50%{transform:translateY(18px)}100%{transform:translateY(0)} }
+  @keyframes floatB { 0%{transform:translateY(0)}50%{transform:translateY(-20px)}100%{transform:translateY(0)} }
+
+  /* ----------------------
+     Header
+     ---------------------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:var(--spacing-sm) 28px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 8px 30px rgba(3, 8, 32, 0.28);
+  }
+
+  /* Brand */
+  .brand{ display:flex; align-items:center; gap:14px; z-index:61; }
+  .logo{
+    width:62px; height:62px; border-radius:var(--radius-md); overflow:hidden;
+    box-shadow: 0 10px 26px rgba(2,6,23,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.05);
+  }
+  .logo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .brand .title{ font-family:'Montserrat',sans-serif; color:#e9fbff; font-weight:800; font-size:16px; letter-spacing:0.4px; text-shadow:0 6px 18px rgba(0,0,0,0.45); }
+  .brand .subtitle{ font-size:12px; color:#cfefff; opacity:0.9; margin-top:2px; font-weight:600; }
+
+  /* Nav desktop */
+  nav.nav-desktop ul{ display:flex; gap:var(--spacing-md); align-items:center; list-style:none; }
+  nav.nav-desktop a{
+    color:rgba(235,250,255,0.95); text-decoration:none; font-weight:600; font-size:15px;
+    padding:var(--spacing-xs) var(--spacing-sm); border-radius:var(--radius-sm); transition: all .18s ease;
+  }
+  nav.nav-desktop a:hover{
+    transform:translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,176,255,0.10);
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  }
+
+  .nav-cta{
+    background: linear-gradient(90deg, var(--accent), #57d6ff);
+    color:#001423; padding:10px 16px; border-radius:var(--radius-sm); font-weight:800; box-shadow:0 14px 36px rgba(0,176,255,0.12);
+  }
+
+  /* ----------------------
+     Hamburger Button (Mobile)
+     ---------------------- */
+  .hamburger-button{
+    display:none; /* Esconder por padrão, mostrar apenas em mobile */
+    width:44px; height:44px; border-radius:var(--radius-sm); border:1px solid rgba(255,255,255,0.03);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    align-items:center; justify-content:center;
+    position:relative;
+    z-index: 65;
+    cursor: pointer;
+  }
+  .hamburger-button span{ display:block; width:20px; height:2px; background:#e9fbff; border-radius:2px; position:relative; transition: all 0.3s ease-in-out; }
+  .hamburger-button span::before, .hamburger-button span::after{
+    content:""; position:absolute; left:0; width:20px; height:2px; background:#e9fbff; border-radius:2px;
+    transition: all 0.3s ease-in-out;
+  }
+  .hamburger-button span::before{ top:-6px; }
+  .hamburger-button span::after{ top:6px; }
+
+  /* Animação do hamburger para 'X' */
+  .hamburger-button.is-active span{ background:transparent; }
+  .hamburger-button.is-active span::before{ top:0; transform:rotate(45deg); }
+  .hamburger-button.is-active span::after{ top:0; transform:rotate(-45deg); }
+
+  /* ----------------------
+     Mobile Menu (Controlado por JS)
+     ---------------------- */
+  .nav-mobile{
+    display: none; /* Escondido por padrão */
+    position:fixed; right:var(--spacing-md); top:72px; z-index:65;
+    background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));
+    padding:var(--spacing-sm); border-radius:var(--radius-md); box-shadow:0 16px 40px rgba(2,6,23,0.2);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  }
+  .nav-mobile ul { list-style: none; }
+  .nav-mobile.is-open {
+    display: block; /* Mostrar quando a classe is-open está presente */
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .nav-mobile a{
+    display:block; padding:10px 14px; color:#e9fbff; text-decoration:none; border-radius:8px; margin-bottom:6px; font-weight:700;
+  }
+  .nav-mobile a:hover{ background:rgba(255,255,255,0.02) }
+
+  /* ----------------------
+     Hero Section
+     ---------------------- */
+  .hero-wrap{
+    width:min(1180px,94%); margin:38px auto 0; position:relative; z-index:5; display:grid; grid-template-columns: 1fr 420px; gap:26px;
+  }
+  .hero {
+    border-radius:var(--radius-lg); padding:var(--spacing-xl); background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    box-shadow: var(--card-shadow); border:1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px) saturate(120%);
+  }
+  .hero h1{
+    font-family:'Montserrat',sans-serif; font-weight:800; font-size:42px; color:#eaffff; line-height:1.02; margin-bottom:var(--spacing-xs);
+    text-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .hero p.lead{ color:rgba(235,249,255,0.92); font-size:18px; margin-bottom:var(--spacing-md); max-width:60ch; }
+  .hero .actions{ display:flex; gap:14px; flex-wrap:wrap; margin-top:var(--spacing-xs); }
+  .btn-primary{
+    display:inline-block; background:linear-gradient(90deg,var(--accent),#45cfff); color:#001423; padding:var(--spacing-sm) var(--spacing-md); border-radius:var(--radius-sm); text-decoration:none; font-weight:800; box-shadow: 0 14px 36px rgba(0,176,255,0.14); transition: transform .18s;
+  }
+  .btn-primary:hover{ transform:translateY(-6px); box-shadow: 0 28px 48px rgba(0,176,255,0.22); }
+  .btn-ghost{ padding:10px 14px; border-radius:var(--radius-sm); border:1px solid rgba(255,255,255,0.08); color:#dff9ff; text-decoration:none; font-weight:700; }
+
+  /* Right panel */
+  .hero-info{
+    border-radius:var(--radius-md); padding:var(--spacing-md); display:flex; flex-direction:column; gap:var(--spacing-sm);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03)); border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 12px 34px rgba(2,6,23,0.24);
+  }
+  .hero-info h4{ color:#e8fbff; font-size:14px; font-weight:800; }
+  .hero-info p{ color:#dff8ff; font-size:15px; opacity:0.95; }
+
+  /* ----------------------
+     Main Content Grid Sections
+     ---------------------- */
+  main{ width:100%; position:relative; z-index:5; padding-bottom:80px; }
+  .grid{
+    width:min(1180px,94%); margin:var(--spacing-xl) auto; display:grid; grid-template-columns: repeat(3, 1fr); gap:20px;
+  }
+  .card{
+    border-radius:var(--radius-md); padding:var(--spacing-lg); background: linear-gradient(180deg, #ffffff, #fbfdff);
+    box-shadow: 0 22px 46px rgba(2,6,23,0.08); transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+    transform-origin:center; border-top:1px solid rgba(0,0,0,0.04);
+  }
+  .card:hover{ transform: translateY(-12px) rotateX(1deg); box-shadow: 0 34px 80px rgba(2,6,23,0.12); }
+  .card h3{ font-family:'Montserrat',sans-serif; color:#003b6f; font-size:20px; margin-bottom:var(--spacing-xs); }
+  .card p{ color:#123651; font-size:15px; line-height:1.6; }
+
+  /* Contact wide card */
+  .contact{
+    grid-column: 1 / -1; display:block;
+  }
+  .contact .card{ display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .contact .card > div { flex:1; flex-basis: min(220px, 100%); /* Mais flexível que um min-width fixo */ }
+  .contact .card > div:last-child { text-align:right; }
+
+
+  /* ----------------------
+     Footer
+     ---------------------- */
+  footer{
+    margin-top:60px; padding:48px 20px; background: linear-gradient(90deg,#001225,#003a72); color:#e9fbff; text-align:center; border-top:1px solid rgba(255,255,255,0.03);
+  }
+
+  /* ----------------------
+     Floating WhatsApp button
+     ---------------------- */
+  .whatsapp {
+    position:fixed; right:20px; bottom:20px; z-index:90;
+    display:inline-flex; gap:10px; align-items:center; padding:14px var(--spacing-md); border-radius:999px;
+    background: linear-gradient(180deg,#25d366,#1ebe5d); color:#022022; font-weight:800; text-decoration:none;
+    box-shadow: 0 18px 46px rgba(37,211,102,0.16); transition: transform .16s ease;
+  }
+  .whatsapp:hover{ transform:translateY(-6px); box-shadow: 0 30px 70px rgba(37,211,102,0.22); }
+
+  /* ----------------------
+     Responsividade
+     ---------------------- */
+  @media (max-width:1100px){
+    .hero-wrap{ grid-template-columns: 1fr; gap:var(--spacing-md); padding:0 var(--spacing-sm); }
+    .grid{ grid-template-columns: repeat(2,1fr); width:94%; margin:28px auto; }
+  }
+  @media (max-width:720px){
+    nav.nav-desktop{ display:none; } /* Ocultar navegação desktop */
+    .hamburger-button{ display:flex; } /* Mostrar botão hamburger */
+    header{ padding:var(--spacing-sm) var(--spacing-md); }
+    .grid{ grid-template-columns: 1fr; gap:var(--spacing-md); width:92%; }
+    .brand .subtitle{ display:none; }
+    .hero p.lead { max-width: 100%; } /* Ajusta para mobile */
+  }
+
+  /* Accessible focus outlines */
+  a:focus-visible, button:focus-visible{ outline:3px solid var(--accent); outline-offset:4px; border-radius:8px; }
+
+</style>
+</head>
+<body>
+
+  <!-- decorative animated background -->
+  <div class="bg-shape" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header role="banner" aria-label="Cabeçalho principal do Mercado Bom Jesus">
+    <div class="brand" title="Mercado Bom Jesus">
+      <div class="logo" aria-hidden="true">
+        <!-- ATENÇÃO: Substitua "/assets/logo-mercado-bom-jesus.png" pelo caminho real da sua imagem. -->
+        <img src="/assets/logo-mercado-bom-jesus.png" alt="Logo Mercado Bom Jesus" loading="lazy">
+      </div>
+      <div>
+        <div class="title">Mercado Bom Jesus</div>
+        <div class="subtitle">Qualidade e atendimento próximo de você</div>
+      </div>
+    </div>
+
+    <!-- Navegação desktop -->
+    <nav class="nav-desktop" role="navigation" aria-label="Navegação principal do site">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#local">Localização</a></li>
+        <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+      </ul>
+    </nav>
+
+    <!-- Botão Hamburger (visível em mobile) -->
+    <button id="hamburger-toggle" class="hamburger-button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir e fechar menu de navegação">
+      <span></span>
+    </button>
+
+    <!-- Menu Mobile (controlado por JavaScript) -->
+    <nav id="mobile-nav" class="nav-mobile" aria-hidden="true" role="navigation" aria-label="Navegação mobile">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#local">Localização</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero-wrap" role="region" aria-label="Apresentação do Mercado Bom Jesus">
+    <div class="hero">
+      <h1>O Mercado da sua Família</h1>
+      <p class="lead">Mercado Bom Jesus — qualidade, preço justo e atendimento que faz você se sentir em casa. Produtos frescos e soluções práticas para o seu dia a dia.</p>
+
+      <div class="actions">
+        <a class="btn-primary" href="#contato">Chamar no WhatsApp</a>
+        <a class="btn-ghost" href="#sobre">Nossa História</a>
+      </div>
+    </div>
+
+    <aside class="hero-info" aria-label="Informações rápidas do Mercado Bom Jesus">
+      <div>
+        <h4>Horário</h4>
+        <p>Seg – Dom: 07:00 — 20:00</p>
+      </div>
+
+      <div>
+        <h4>Endereço</h4>
+        <p>Rua Principal, Nº 123 — Centro</p>
+      </div>
+
+      <div>
+        <h4>Serviços</h4>
+        <p>Retirada, encomendas e atendimento personalizado</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <section id="sobre" class="grid" aria-label="Seção sobre o Mercado Bom Jesus">
+      <article class="card">
+        <h3>Sobre Nós</h3>
+        <p>O Mercado Bom Jesus nasceu do desejo de oferecer ao bairro um espaço com produtos frescos, preços justos e atendimento familiar. Priorizamos fornecedores locais e qualidade em cada item.</p>
+      </article>
+
+      <article class="card">
+        <h3>Localização</h3>
+        <p>Estamos bem no centro, com fácil acesso e próximo a pontos de ônibus. Venha nos visitar ou entre em contato para combinarmos sua entrega ou retirada.</p>
+        <p><small>(Clique no botão "Fale Conosco" para o endereço completo)</small></p>
+      </article>
+
+      <article class="card">
+        <h3>Compromisso</h3>
+        <p>Trabalhamos todos os dias para manter padrões de higiene, preços competitivos e uma equipe preparada para atender você com cordialidade.</p>
+      </article>
+    </section>
+
+    <section id="contato" class="grid" aria-label="Seção de contato do Mercado Bom Jesus" style="margin-top:var(--spacing-md);">
+      <article class="card contact">
+        <div>
+          <h3>Contato</h3>
+          <p>WhatsApp: <strong>(00) 90000-0000</strong><br>Instagram: <strong>@mercadobomjesus</strong></p>
+        </div>
+        <div>
+          <h3>Horário</h3>
+          <p>Seg–Dom: 07:00 — 20:00</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- floating whatsapp button -->
+  <!-- ATENÇÃO: Substitua "55NUMERODOWHATSAPP" pelo seu número de telefone completo com código do país e DDD. -->
+  <a class="whatsapp" href="https://wa.me/55NUMERODOWHATSAPP" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+    💬 &nbsp; WhatsApp
+  </a>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <p>© 2025 Mercado Bom Jesus — Qualidade, preço justo e atendimento. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- JavaScript para o menu mobile (melhora acessibilidade) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburgerButton = document.getElementById('hamburger-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const body = document.body;
+      let focusableElements = []; // Elementos focáveis dentro do menu mobile
+      let lastFocusedElement = null; // Para retornar o foco após fechar o menu
+
+      // Função para encontrar elementos focáveis dentro do menu
+      function getFocusableElements(container) {
+        return Array.from(
+          container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter(el => el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement);
+      }
+
+      function toggleMobileMenu() {
+        const isExpanded = hamburgerButton.getAttribute('aria-expanded') === 'true';
+        hamburgerButton.setAttribute('aria-expanded', !isExpanded);
+        hamburgerButton.classList.toggle('is-active');
+        mobileNav.classList.toggle('is-open');
+        mobileNav.setAttribute('aria-hidden', isExpanded); // Altera o estado de visibilidade ARIA
+
+        if (mobileNav.classList.contains('is-open')) {
+          body.classList.add('no-scroll'); // Previne a rolagem do body
+          lastFocusedElement = document.activeElement; // Salva o elemento focado antes de abrir
+          
+          focusableElements = getFocusableElements(mobileNav);
+          if (focusableElements.length > 0) {
+            focusableElements[0].focus(); // Move o foco para o primeiro elemento focável no menu
+          }
+        } else {
+          body.classList.remove('no-scroll');
+          if (lastFocusedElement) {
+            lastFocusedElement.focus(); // Restaura o foco para o último elemento focado
+          }
+        }
+      }
+
+      if (hamburgerButton && mobileNav) {
+        hamburgerButton.addEventListener('click', toggleMobileMenu);
+
+        // Fechar menu ao clicar em um link
+        mobileNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            if (mobileNav.classList.contains('is-open')) {
+              toggleMobileMenu();
+            }
+          });
+        });
+
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(event) {
+          if (mobileNav.classList.contains('is-open') && 
+              !mobileNav.contains(event.target) && 
+              !hamburgerButton.contains(event.target)) {
+            toggleMobileMenu();
+          }
+        });
+
+        // Trap de foco para teclado
+        mobileNav.addEventListener('keydown', function(event) {
+          if (event.key === 'Tab' && mobileNav.classList.contains('is-open')) {
+            focusableElements = getFocusableElements(mobileNav);
+            const firstFocusable = focusableElements[0];
+            const lastFocusable = focusableElements[focusableElements.length - 1];
+
+            if (event.shiftKey) { // Se Shift + Tab
+              if (document.activeElement === firstFocusable) {
+                lastFocusable.focus();
+                event.preventDefault();
+              }
+            } else { // Se apenas Tab
+              if (document.activeElement === lastFocusable) {
+                firstFocusable.focus();
+                event.preventDefault();
+              }
+            }
+          } else if (event.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+              toggleMobileMenu(); // Fechar com a tecla ESC
+              event.preventDefault();
+          }
+        });
+
+        // Fechar menu se redimensionar para desktop com ele aberto
+        window.addEventListener('resize', function() {
+          // O breakpoint de 720px do CSS. Se mudar lá, mude aqui também.
+          if (window.innerWidth > 720 && mobileNav.classList.contains('is-open')) {
+            toggleMobileMenu();
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
